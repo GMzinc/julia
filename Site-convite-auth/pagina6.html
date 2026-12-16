@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VAMOS SAIR</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+
+<style>
+    h1{
+    position: fixed;
+    width: 100%;
+    top: 40%;
+    left: 0;
+    margin: 0;
+    text-align: center;
+    font-size: clamp(1.6rem, 7vw, 3.1rem);
+    padding: 0 10px;
+    z-index: 20;
+    animation:pisca 2s linear infinite;
+    }
+
+    h2{
+    position: fixed;
+    width: 100%;
+    top: 48%;
+    left: 0;
+    margin: 0;
+    text-align: center;
+    font-size: clamp(1.1rem, 4.5vw, 1.9rem);
+    padding: 0 10px;
+    z-index: 20;
+    animation:pisca 2s linear infinite;
+    transition: 1s;
+}
+
+    html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+body {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    box-sizing: border-box;
+    background: radial-gradient(
+        circle,
+        #e100ff 0%,
+        #bb0000 35%,
+        #ff2a00 70%,
+        #d400ff 100%
+);
+}
+
+.link{
+    position: relative;
+    z-index: 20;
+    max-width: 900px;
+    font-size: clamp(1.8rem, 7vw, 3.75rem);
+    line-height: 1.2;
+    text-align: center;
+    color: white;
+    cursor: pointer;
+    overflow-wrap: break-word;
+}
+
+@keyframes pisca{
+    from{
+        text-shadow:
+        0 0 1px #ff1e00,
+        0 0 1px #ff9900,
+        0 0 2px #ff1493;
+    }
+    to{
+        text-shadow:
+        0 0 5px #ff1493,
+        0 0 10px #ff1493,
+        0 0 30px #ff1493;
+    }
+}
+#hearts-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+.heart {
+    position: absolute;
+    top: -30px;
+
+    width: 18px;
+    height: 18px;
+
+    background: rgb(255, 153, 241);
+
+    transform: rotate(45deg);
+
+    animation: cair linear infinite;
+    will-change: transform, top;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    background: inherit;
+
+    border-radius: 50%;
+}
+
+.heart::before {
+    top: -50%;
+    left: 0;
+}
+
+.heart::after {
+    top: 0;
+    left: -50%;
+}
+
+@keyframes cair {
+    from {
+        transform: translateY(0) rotate(45deg);
+    }
+
+    to {
+        transform: translateY(110vh) rotate(405deg);
+    }
+}
+</style>
+<body>
+    <div id="hearts-container"></div>
+    <a class="link " href="https://wa.me/5551998908162?text=Me%20busca%20as:" target="_blank">Clique para confirmar Chefa!</a>
+</body>
+<script>
+const navEntry = performance.getEntriesByType("navigation")[0];
+if (navEntry && navEntry.type === "reload") {
+    window.location.replace("index.html");
+}
+
+function startHearts() {
+    const heartsContainer = document.getElementById('hearts-container');
+
+    const colors = [
+        '#FFC0CB',
+        '#F08080',
+        '#FF0000',
+        '#FA8072',
+        '#B22222',
+        '#FFFFFF'
+    ];
+    const heartCount = 40;
+    for (let i = 0; i < heartCount; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.style.backgroundColor =
+            colors[Math.floor(Math.random() * colors.length)];
+        heart.style.left =
+            Math.random() * 100 + 'vw';
+        const tamanho = Math.random() * 15 + 10;
+        heart.style.width = `${tamanho}px`;
+        heart.style.height = `${tamanho}px`;
+        heart.style.animationDuration =
+            Math.random() * 3 + 2 + 's';
+        heart.style.opacity =
+            Math.random() * 0.5 + 0.5;
+
+        heartsContainer.appendChild(heart);
+    }
+}
+
+
+startHearts();
+</script>
+</html>

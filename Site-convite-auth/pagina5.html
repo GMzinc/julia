@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eu espero</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<style>
+        .img{
+        max-width: min(600px, 88vw);
+        max-height: 45vh;
+        width: auto;
+        height: auto;
+        z-index: 1;
+        border-radius: 30px;
+    }
+
+
+
+button{
+    font-size: clamp(1.1rem, 4vw, 1.9rem);
+    width: min(400px, 80vw);
+    height: 80px;
+    border-radius: 15px;
+    border: 1px solid red;
+}
+#final{
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    background-color: transparent;
+    cursor: pointer;
+    animation: finalbrilho 2s ease infinite;
+}
+
+@keyframes finalbrilho{
+     0%{
+        background-color: transparent;
+     }
+     20%{
+        background-color: purple;
+     }
+     100%{
+        background-color: red;
+     }
+}
+#final:hover{
+    background-color: purple;
+    filter:blur(2px);
+    transition: ease-in 1s;
+}
+#confeti{
+    cursor: pointer;
+}
+p{
+    color: white;
+    font-size: clamp(1.1rem, 4vw, 1.9rem);
+    display: flex;
+    justify-content: center;
+    width: min(600px, 88vw);
+    margin: 10px 0;
+}
+</style>
+<body>
+     <img class=img src="giphy (3).gif" alt="#">
+        <p class="textola">Então vamos ao treino!
+        </p>
+        <button id="final" onclick="window.location.href='pagina6.html'">Sim!</button>
+    <script src="script.js">
+        
+    </script>
+</body>
+</html>

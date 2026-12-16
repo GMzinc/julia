@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convite Dona</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+</head>
+<style>
+    .img{
+        max-width: min(400px, 85vw);
+        max-height: 45vh;
+        width: auto;
+        height: auto;
+        z-index: 1;
+        border-radius: 30px;
+    }
+    .titulo{
+    font-size: clamp(1.6rem, 6vw, 2.8rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color:white;
+}
+
+.btns{
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: clamp(10px, 5vw, 50px);
+    font-size: 20px;
+    z-index:2;
+}
+button{
+    font-size: clamp(1.1rem, 4vw, 1.9rem);
+    width: min(150px, 40vw);
+    height: 80px;
+    border-radius: 15px;
+}
+
+
+#btnnao:hover{
+    background-color: red;
+    cursor: pointer;
+}
+#btnsim:hover{
+    background-color: rgb(255, 153, 241);
+    cursor: pointer;
+}
+.heart {
+    position: absolute;
+    top: -30px;
+
+    width: 20px;
+    height: 20px;
+
+    background: red;
+
+    transform: rotate(45deg);
+
+    animation: cair 5s linear forwards;
+}
+
+.confetti {
+    position: absolute;
+    top: -20px;
+
+    width: 10px;
+    height: 20px;
+
+    animation: cair 5s linear forwards;
+}
+
+@keyframes cair {
+    from {
+        top: -30px;
+    }
+
+    to {
+        top: 110vh;
+    }
+}
+
+</style>
+<body>
+        <img src="giphy.gif" alt="#">
+    <div class="titulo">
+        <h1>Me daria 2 minutos <br>do seu tempo precioso?</h1>
+    </div>
+    <div class="btns">
+        <button id="btnsim"  onclick="window.location.href='pagina2.html'">
+            Sim
+        </button>
+        <button id="btnnao">Não</button>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
